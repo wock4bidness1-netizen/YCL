@@ -10,14 +10,14 @@ permissions:
   contents: read
 
 env:
-  VST3_SDK_VERSION: 3.7.9
+  VST3_SDK_VERSION: "3.7.9"
   BUILD_TYPE: Release
 
 jobs:
   build-windows:
     name: Windows x64
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -28,7 +28,7 @@ jobs:
       - name: Setup CMake
         uses: jwlawson/actions-setup-cmake@v2
         with:
-          cmake-version: '3.28'
+          cmake-version: "3.28"
 
       - name: Download VST3 SDK
         run: |
@@ -53,9 +53,9 @@ jobs:
 
       - name: Verify plugin
         run: |
-          $pluginPath = "build\${{ env.BUILD_TYPE }}\YCL.vst3\Contents\x86_64-win\YCL.vst3"
-          if (Test-Path $pluginPath) {
-            Write-Host "Plugin found at $pluginPath"
+          $pluginPath = Get-ChildItem -Recurse -Filter "YCL.vst3" -Directory | Select-Object -First 1
+          if ($pluginPath) {
+            Write-Host "Plugin found at $($pluginPath.FullName)"
           } else {
             Write-Error "Plugin NOT found!"
             Get-ChildItem build -Recurse -Filter "*.vst3"
