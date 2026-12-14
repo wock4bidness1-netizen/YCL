@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui-description>
+    <views>
+        <!-- Main Background View -->
+        <view name="MainBackground" class="CViewContainer" background-color="bgColor">
+            <size width="600" height="480"/>
+            <views>
+                <!-- Title Bar -->
+                <view class="CViewContainer" background-color="knobBgColor">
+                    <origin x="0" y="0"/>
+                    <size width="600" height="40"/>
+                    <views>
+                        <view class="CTextLabel" font="titleFont" font-color="textColor">
+                            <origin x="20" y="8"/>
+                            <size width="200" height="24"/>
+                            <attributes string="YCL Vocal Auto-Mix"/>
+                        </view>
+                        <view class="CParamDisplay" font="smallFont" font-color="textColor" background-color="knobTrackColor" frame-color="pinkColor">
+                            <origin x="500" y="8"/>
+                            <size width="80" height="24"/>
+                            <attributes control-tag="ycl.meter.lufs"/>
+                        </view>
+                    </views>
+                </view>
+
+                <!-- Global Controls -->
+                <view class="CViewContainer" background-color="panelColor">
+                    <origin x="10" y="50"/>
+                    <size width="580" height="60"/>
+                    <views>
+                        <view class="YCLKnob" control-tag="ycl.bypass">
+                            <origin x="20" y="10"/>
+                            <size width="50" height="50"/>
+                            <attributes label="BYPASS" value-display="0"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.input_gain">
+                            <origin x="90" y="10"/>
+                            <size width="50" height="50"/>
+                            <attributes label="IN" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.output_gain">
+                            <origin x="160" y="10"/>
+                            <size width="50" height="50"/>
+                            <attributes label="OUT" value-display="1"/>
+                        </view>
+
+                        <!-- Input Meters -->
+                        <view class="YCLMeter" control-tag="ycl.meter.input_l">
+                            <origin x="250" y="5"/>
+                            <size width="24" height="50"/>
+                        </view>
+                        <view class="YCLMeter" control-tag="ycl.meter.input_r">
+                            <origin x="280" y="5"/>
+                            <size width="24" height="50"/>
+                        </view>
+
+                        <!-- Output Meters -->
+                        <view class="YCLMeter" control-tag="ycl.meter.output_l">
+                            <origin x="320" y="5"/>
+                            <size width="24" height="50"/>
+                        </view>
+                        <view class="YCLMeter" control-tag="ycl.meter.output_r">
+                            <origin x="350" y="5"/>
+                            <size width="24" height="50"/>
+                        </view>
+
+                        <!-- Gain Reduction Meter -->
+                        <view class="YCLMeter" control-tag="ycl.meter.gr">
+                            <origin x="400" y="5"/>
+                            <size width="24" height="50"/>
+                            <attributes label="GR"/>
+                        </view>
+                    </views>
+                </view>
+
+                <!-- Gate Section -->
+                <view class="CViewContainer" background-color="panelColor">
+                    <origin x="10" y="120"/>
+                    <size width="180" height="340"/>
+                    <views>
+                        <view class="CTextLabel" font="smallFont" font-color="pinkColor">
+                            <origin x="10" y="5"/>
+                            <size width="100" height="20"/>
+                            <attributes string="GATE"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.gate.threshold">
+                            <origin x="15" y="35"/>
+                            <size width="50" height="50"/>
+                            <attributes label="THR" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.gate.ratio">
+                            <origin x="75" y="35"/>
+                            <size width="50" height="50"/>
+                            <attributes label="RATIO" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.gate.attack">
+                            <origin x="15" y="110"/>
+                            <size width="50" height="50"/>
+                            <attributes label="ATK" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.gate.release">
+                            <origin x="75" y="110"/>
+                            <size width="50" height="50"/>
+                            <attributes label="REL" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.gate.hold">
+                            <origin x="45" y="185"/>
+                            <size width="50" height="50"/>
+                            <attributes label="HOLD" value-display="1"/>
+                        </view>
+                    </views>
+                </view>
+
+                <!-- Compressor Section -->
+                <view class="CViewContainer" background-color="panelColor">
+                    <origin x="200" y="120"/>
+                    <size width="180" height="340"/>
+                    <views>
+                        <view class="CTextLabel" font="smallFont" font-color="pinkColor">
+                            <origin x="10" y="5"/>
+                            <size width="100" height="20"/>
+                            <attributes string="COMPRESSOR"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.comp.threshold">
+                            <origin x="15" y="35"/>
+                            <size width="50" height="50"/>
+                            <attributes label="THR" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.comp.ratio">
+                            <origin x="75" y="35"/>
+                            <size width="50" height="50"/>
+                            <attributes label="RATIO" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.comp.attack">
+                            <origin x="15" y="110"/>
+                            <size width="50" height="50"/>
+                            <attributes label="ATK" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.comp.release">
+                            <origin x="75" y="110"/>
+                            <size width="50" height="50"/>
+                            <attributes label="REL" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.comp.knee">
+                            <origin x="15" y="185"/>
+                            <size width="50" height="50"/>
+                            <attributes label="KNEE" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.comp.lookahead">
+                            <origin x="75" y="185"/>
+                            <size width="50" height="50"/>
+                            <attributes label="LOOK" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.comp.makeup_gain">
+                            <origin x="45" y="260"/>
+                            <size width="50" height="50"/>
+                            <attributes label="GAIN" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.comp.auto_makeup">
+                            <origin x="45" y="260"/>
+                            <size width="50" height="50"/>
+                            <attributes label="AUTO" value-display="0"/>
+                        </view>
+                    </views>
+                </view>
+
+                <!-- EQ Section (Clearness + Shine) -->
+                <view class="CViewContainer" background-color="panelColor">
+                    <origin x="390" y="120"/>
+                    <size width="200" height="340"/>
+                    <views>
+                        <view class="CTextLabel" font="smallFont" font-color="pinkColor">
+                            <origin x="10" y="5"/>
+                            <size width="100" height="20"/>
+                            <attributes string="CLEARNESS"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.clearness.freq">
+                            <origin x="15" y="35"/>
+                            <size width="50" height="50"/>
+                            <attributes label="FREQ" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.clearness.gain">
+                            <origin x="75" y="35"/>
+                            <size width="50" height="50"/>
+                            <attributes label="GAIN" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.clearness.q">
+                            <origin x="135" y="35"/>
+                            <size width="50" height="50"/>
+                            <attributes label="Q" value-display="1"/>
+                        </view>
+
+                        <view class="CTextLabel" font="smallFont" font-color="pinkColor">
+                            <origin x="10" y="105"/>
+                            <size width="100" height="20"/>
+                            <attributes string="SHINE"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.shine.freq">
+                            <origin x="15" y="135"/>
+                            <size width="50" height="50"/>
+                            <attributes label="FREQ" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.shine.gain">
+                            <origin x="75" y="135"/>
+                            <size width="50" height="50"/>
+                            <attributes label="GAIN" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.shine.q">
+                            <origin x="135" y="135"/>
+                            <size width="50" height="50"/>
+                            <attributes label="Q" value-display="1"/>
+                        </view>
+
+                        <!-- Spectrum Analyzer -->
+                        <view class="YCLSpectrum" control-tag="ycl.meter.spectrum">
+                            <origin x="10" y="210"/>
+                            <size width="180" height="120"/>
+                        </view>
+                    </views>
+                </view>
+
+                <!-- Delay Section -->
+                <view class="CViewContainer" background-color="panelColor">
+                    <origin x="10" y="470"/>
+                    <size width="280" height="100"/>
+                    <views>
+                        <view class="CTextLabel" font="smallFont" font-color="pinkColor">
+                            <origin x="10" y="5"/>
+                            <size width="100" height="20"/>
+                            <attributes string="DELAY"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.delay.time">
+                            <origin x="15" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="TIME" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.delay.sync">
+                            <origin x="75" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="SYNC" value-display="0"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.delay.feedback">
+                            <origin x="135" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="FB" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.delay.mix">
+                            <origin x="195" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="MIX" value-display="1"/>
+                        </view>
+                    </views>
+                </view>
+
+                <!-- Reverb Section -->
+                <view class="CViewContainer" background-color="panelColor">
+                    <origin x="300" y="470"/>
+                    <size width="290" height="100"/>
+                    <views>
+                        <view class="CTextLabel" font="smallFont" font-color="pinkColor">
+                            <origin x="10" y="5"/>
+                            <size width="100" height="20"/>
+                            <attributes string="REVERB"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.reverb.type">
+                            <origin x="15" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="TYPE" value-display="0"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.reverb.pre_delay">
+                            <origin x="75" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="PRE" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.reverb.decay">
+                            <origin x="135" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="DECAY" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.reverb.size">
+                            <origin x="195" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="SIZE" value-display="1"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.reverb.mix">
+                            <origin x="255" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="MIX" value-display="1"/>
+                        </view>
+                    </views>
+                </view>
+
+                <!-- Auto-Mix AI Section -->
+                <view class="CViewContainer" background-color="panelColor">
+                    <origin x="10" y="580"/>
+                    <size width="580" height="80"/>
+                    <views>
+                        <view class="CTextLabel" font="smallFont" font-color="pinkColor">
+                            <origin x="10" y="5"/>
+                            <size width="150" height="20"/>
+                            <attributes string="AUTO-MIX AI"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.automix.enable">
+                            <origin x="15" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="ON" value-display="0"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.automix.analyze">
+                            <origin x="75" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="ANALYZE" value-display="0"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.automix.profile">
+                            <origin x="135" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="PROFILE" value-display="0"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.automix.intensity">
+                            <origin x="195" y="30"/>
+                            <size width="50" height="50"/>
+                            <attributes label="INTENSITY" value-display="1"/>
+                        </view>
+
+                        <!-- Preset Browser -->
+                        <view class="YCLPresetBrowser" control-tag="ycl.preset.browser">
+                            <origin x="270" y="15"/>
+                            <size width="300" height="60"/>
+                        </view>
+                    </views>
+                </view>
+
+                <!-- Preset Load/Save/Index -->
+                <view class="CViewContainer" background-color="panelColor">
+                    <origin x="10" y="670"/>
+                    <size width="580" height="40"/>
+                    <views>
+                        <view class="YCLKnob" control-tag="ycl.preset.load">
+                            <origin x="15" y="5"/>
+                            <size width="50" height="30"/>
+                            <attributes label="LOAD" value-display="0"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.preset.save">
+                            <origin x="75" y="5"/>
+                            <size width="50" height="30"/>
+                            <attributes label="SAVE" value-display="0"/>
+                        </view>
+                        <view class="YCLKnob" control-tag="ycl.preset.index">
+                            <origin x="135" y="5"/>
+                            <size width="100" height="30"/>
+                            <attributes label="PRESET" value-display="0"/>
+                        </view>
+                        <view class="CTextLabel" font="smallFont" font-color="textDim">
+                            <origin x="250" y="10"/>
+                            <size width="300" height="20"/>
+                            <attributes string="Factory: Rap Vocal, Pop Vocal, Ballad, Spoken Word, Default"/>
+                        </view>
+                    </views>
+                </view>
+            </views>
+        </view>
+    </views>
+
+    <colors>
+        <color name="bgColor" red="18" green="18" blue="22" alpha="255"/>
+        <color name="panelColor" red="30" green="30" blue="36" alpha="255"/>
+        <color name="knobBgColor" red="30" green="30" blue="36" alpha="255"/>
+        <color name="knobTrackColor" red="45" green="45" blue="55" alpha="255"/>
+        <color name="pinkColor" red="255" green="20" blue="147" alpha="255"/>
+        <color name="pinkBright" red="255" green="100" blue="180" alpha="255"/>
+        <color name="pinkDark" red="180" green="15" blue="100" alpha="255"/>
+        <color name="textColor" red="230" green="230" blue="240" alpha="255"/>
+        <color name="textDim" red="120" green="120" blue="130" alpha="255"/>
+        <color name="meterGreen" red="0" green="200" blue="100" alpha="255"/>
+        <color name="meterYellow" red="255" green="180" blue="0" alpha="255"/>
+        <color name="meterRed" red="255" green="50" blue="80" alpha="255"/>
+    </colors>
+
+    <fonts>
+        <font name="mainFont" family="Segoe UI" size="12" style="antialias"/>
+        <font name="titleFont" family="Segoe UI" size="16" style="antialias bold"/>
+        <font name="smallFont" family="Segoe UI" size="10" style="antialias"/>
+    </fonts>
+
+    <bitmaps/>
+</ui-description>

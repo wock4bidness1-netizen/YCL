@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preset>
+    <name>Ballad</name>
+    <description>Ballad/emotional vocal - spacious, warm, expressive</description>
+    <parameters>
+        <param id="ycl.bypass" value="0"/>
+        <param id="ycl.input_gain" value="0.75"/>
+        <param id="ycl.output_gain" value="0.75"/>
+        <param id="ycl.gate.threshold" value="0.05"/>
+        <param id="ycl.gate.ratio" value="0.3"/>
+        <param id="ycl.gate.attack" value="0.4"/>
+        <param id="ycl.gate.release" value="0.6"/>
+        <param id="ycl.gate.hold" value="0.3"/>
+        <param id="ycl.comp.threshold" value="0.5"/>
+        <param id="ycl.comp.ratio" value="0.4"/>
+        <param id="ycl.comp.attack" value="0.5"/>
+        <param id="ycl.comp.release" value="0.5"/>
+        <param id="ycl.comp.knee" value="0.7"/>
+        <param id="ycl.comp.lookahead" value="0.3"/>
+        <param id="ycl.comp.makeup_gain" value="0.55"/>
+        <param id="ycl.comp.auto_makeup" value="1"/>
+        <param id="ycl.clearness.freq" value="0.35"/>
+        <param id="ycl.clearness.gain" value="0.55"/>
+        <param id="ycl.clearness.q" value="0.3"/>
+        <param id="ycl.shine.freq" value="0.8"/>
+        <param id="ycl.shine.gain" value="0.55"/>
+        <param id="ycl.shine.q" value="0.4"/>
+        <param id="ycl.delay.time" value="0.6"/>
+        <param id="ycl.delay.sync" value="1"/>
+        <param id="ycl.delay.feedback" value="0.4"/>
+        <param id="ycl.delay.mix" value="0.25"/>
+        <param id="ycl.delay.lowcut" value="0.03"/>
+        <param id="ycl.delay.highcut" value="0.98"/>
+        <param id="ycl.delay.pingpong" value="1"/>
+        <param id="ycl.delay.width" value="0.8"/>
+        <param id="ycl.reverb.type" value="0.33"/>
+        <param id="ycl.reverb.pre_delay" value="0.25"/>
+        <param id="ycl.reverb.decay" value="0.7"/>
+        <param id="ycl.reverb.size" value="0.8"/>
+        <param id="ycl.reverb.damping" value="0.2"/>
+        <param id="ycl.reverb.mix" value="0.4"/>
+        <param id="ycl.reverb.lowcut" value="0.03"/>
+        <param id="ycl.reverb.highcut" value="0.85"/>
+        <param id="ycl.reverb.width" value="0.85"/>
+        <param id="ycl.automix.enable" value="1"/>
+        <param id="ycl.automix.analyze" value="0"/>
+        <param id="ycl.automix.profile" value="0.5"/>
+        <param id="ycl.automix.intensity" value="0.7"/>
+    </parameters>
+</preset>
