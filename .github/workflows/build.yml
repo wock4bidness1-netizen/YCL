@@ -1,4 +1,4 @@
-```yaml
+yaml
 name: Build YCL VST3 Plugin
 
 on:
@@ -69,4 +69,3 @@ jobs:
           name: YCL-vst3-windows
           path: build/${{ env.BUILD_TYPE }}/YCL.vst3
           retention-days: 30
-```
